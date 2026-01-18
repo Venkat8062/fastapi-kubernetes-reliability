@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-calculator-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi-calculator
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: fastapi-calculator
+        track: canary
+    spec:
+      containers:
+        - name: fastapi-calculator
+          image: fastapi-docker-calculator:1.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: CANARY_MODE
+              value: "true"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
