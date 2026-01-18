@@ -1,3 +1,9 @@
+## Why This Project Exists
+
+Most beginner Kubernetes projects focus on *deployment*.  
+This project focuses on **what happens when things fail** and **how changes are released safely**.
+
+
 # FastAPI on Kubernetes — Reliability & Safe Deployments
 
 This project demonstrates how a simple FastAPI application can be deployed on Kubernetes
@@ -114,3 +120,10 @@ This project was built to learn **real-world DevOps practices** such as:
 The application logic is intentionally simple so the focus remains on
 **platform behavior and reliability concepts**.
 
+## What This Project Is Not
+
+- This is not a production system
+- This does not claim enterprise scale
+- This does not automate everything
+
+The focus is on **understanding system behavior**, not complexity.
